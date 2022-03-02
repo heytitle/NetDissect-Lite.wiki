@@ -3,6 +3,8 @@ Running on AWS
 ```
 ami=Deep Learning AMI GPU PyTorch 1.10.0 (Amazon Linux 2) 20211115
 
+printf '\ePtmux;\e\e[<u\e\\'
+
 ```
 
 Make sure we use the correct Python version
