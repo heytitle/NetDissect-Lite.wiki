@@ -1,9 +1,23 @@
-Running on AWS
+# Introduction
+
+This contain steps to reproduce NetDissect results (via NetDissect-Lite) for VGG16 trained on ImageNet and Places365. These modes are provided in `.caffe` by the authors of NetDissect. We convert these caffe models to PyTorch using [this Colab notebook](https://colab.research.google.com/drive/19e1NGHK8snNbhvLwG2FRSfb0AjjQJhLO#scrollTo=NP_D1XHrORC8).
+
+| Model Provider | Dataset | acc@1 | acc@5  | Links |
+|:-:|:--:|:--:|:--:|:--:|
+| `torchvision` | `imagenet` | ... | .... | [[Model]](...) [[NetDissect]](..)
+| `netdissect` | `imagenet` | ... | ... | [[Model]](...) [[NetDissect]](...)
+|  | `places365` | ... | ... | [[Model]](...) [[NetDissect]](...)
+
+
+## Setup 
+
+### Hardware Environment
+The NetDissect reproduction was done on an EC2 instance the following technical details
 
 ```
-ami=Deep Learning AMI GPU PyTorch 1.10.0 (Amazon Linux 2) 20211115
-instance-type=p2
-storage=500GB
+instance-type: p2.xlarge
+storage: 500GB 
+ami: Deep Learning AMI GPU PyTorch 1.10.0 (Amazon Linux 2) 20211115
 ```
 
 For SSH and TMUX
@@ -13,7 +27,6 @@ printf '\ePtmux;\e\e[<u\e\\'
 TERM=xterm-256color ssh ec2-user@IP
 ```
 
-## Setup 
 
 ### Python Dependencies
 
@@ -37,4 +50,6 @@ We perform NetDissect per model-layer. The process contains 3 stages, namely
 - Extracting features: `~5mins`
 - Processing Quantizes: `~10mins`
 - Label Probing: `~2 hours` (1000 images takes `2 mins`); We have in total ~64,000 images in Broden.
+
+In total, it takes 2h30mins per model-layer.
  
