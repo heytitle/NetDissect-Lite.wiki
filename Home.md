@@ -13,17 +13,28 @@ printf '\ePtmux;\e\e[<u\e\\'
 TERM=xterm-256color ssh ec2-user@IP
 ```
 
-Make sure we use the correct Python version
+## Setup 
+
+### Python Dependencies
+
+Make sure we use the correct version of Python used. Here, we use `3.8.6`.
 
 ```
 $ conda create -n python386 python=3.8.6 
 
-```
-
-```
 $ conda activate python386  && python --version
-```
 
-```
 $ pip install torch torchvision  scikit-image
 ```
+
+### Download Datasets and Models
+```
+$ ./script/dlbroden.sh
+$ ./script/script/dlcaffe_vgg16.sh
+```
+# Execution Statistics
+We perform NetDissect per model-layer. The process contains 3 stages, namely
+- Extracting features: `~5mins`
+- Processing Quantizes: `~10mins`
+- Label Probing: `~2 hours` (1000 images takes `2 mins`); We have in total ~64,000 images in Broden.
+ 
