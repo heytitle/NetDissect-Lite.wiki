@@ -47,9 +47,9 @@ $ ./script/script/dlcaffe_vgg16.sh
 ```
 # Execution Statistics
 We perform NetDissect per model-layer. The process contains 3 stages, namely
-- Extracting features: `~5mins`
-- Processing Quantizes: `~10mins`
-- Label Probing: `~2 hours` (1000 images takes `2 mins`); We have in total ~64,000 images in Broden.
+- Extracting features: `~5m`
+- Processing Quantizes: `~10m`
+- Label Probing: `~2h` (1000 images takes `2 mins`); We have in total ~64,000 images in Broden.
 
-In total, it takes 2h30mins per model-layer.
+In total, it takes `~2h30m` per model-layer.
  
