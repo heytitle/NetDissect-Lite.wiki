@@ -6,9 +6,11 @@ instance-type=p2
 storage=500GB
 ```
 
-For tmux
+For SSH and TMUX
 ```
 printf '\ePtmux;\e\e[<u\e\\'
+
+TERM=xterm-256color ssh ec2-user@IP
 ```
 
 Make sure we use the correct Python version
