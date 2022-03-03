@@ -2,6 +2,8 @@
 
 This contain steps to reproduce NetDissect results (via NetDissect-Lite) for VGG16 trained on ImageNet and Places365. These modes are provided in `.caffe` by the authors of NetDissect. We convert these caffe models to PyTorch using [this Colab notebook](https://colab.research.google.com/drive/19e1NGHK8snNbhvLwG2FRSfb0AjjQJhLO#scrollTo=NP_D1XHrORC8).
 
+[This notebook](https://colab.research.google.com/drive/1WtDUjTy6TyoTtGpBW6dmjEgob7WW5_mE#scrollTo=bSmhWWjW9cSf) shows how to use the models.
+
 | Model Provider | Dataset | acc@1 | acc@5  | Links |
 |:-:|:--:|:--:|:--:|:--:|
 | `torchvision` | `imagenet` | ... | .... | [[Model]](...) [[NetDissect]](..)
